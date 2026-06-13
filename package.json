@@ -9,7 +9,7 @@
     "dev:renderer": "vite",
     "dev:electron": "cross-env NODE_ENV=development electron .",
     "build": "vite build && electron-builder",
-    "postinstall": "electron-builder install-app-deps",
+    "postinstall": "node -e \"try { require('child_process').execSync('electron-builder install-app-deps', {stdio: 'inherit'}); } catch (e) { console.log('Skipping Electron native dependency rebuild'); }\"",
     "build:win": "electron-builder --win",
     "build:mac": "electron-builder --mac",
     "db:migrate": "node scripts/migrate.js",
