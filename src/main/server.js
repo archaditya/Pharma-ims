@@ -25,7 +25,7 @@ const { errorHandler } = require('./middleware/errorHandler')
 const { rateLimiter } = require('./middleware/rateLimiter')
 
 const app = express()
-const PORT = process.env.API_PORT || 5000
+const PORT = process.env.PORT || process.env.API_PORT || 5000
 
 // ─── Security Middleware ───────────────────────────────────────────────────────
 app.use(helmet())
@@ -77,8 +77,9 @@ const start = async () => {
   await sequelize.sync()
   logger.info('[DB] Models synced')
 
-  app.listen(PORT, '127.0.0.1', () => {
-    logger.info(`[API] Server running at http://127.0.0.1:${PORT}`)
+  const host = process.env.PORT ? '0.0.0.0' : '127.0.0.1'
+  app.listen(PORT, host, () => {
+    logger.info(`[API] Server running at http://${host}:${PORT}`)
     if (process.send) process.send('ready') // notify Electron
   })
 
