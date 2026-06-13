@@ -11,6 +11,7 @@ import SuppliersPage from './pages/SuppliersPage'
 import NotificationsPage from './pages/NotificationsPage'
 import ReportsPage from './pages/ReportsPage'
 import BulkUploadPage from './pages/BulkUploadPage'
+import SyncSettingsPage from './pages/SyncSettingsPage'
 
 const PrivateRoute = ({ children }) => {
   const { isAuthenticated } = useAuthStore()
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="notifications" element={<NotificationsPage />} />
           <Route path="reports" element={<ReportsPage />} />
           <Route path="upload" element={<BulkUploadPage />} />
+          <Route path="sync" element={<SyncSettingsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

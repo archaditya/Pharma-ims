@@ -2,7 +2,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
   LayoutDashboard, Pill, Package, ShoppingCart, Truck,
-  Users, Bell, FileText, Upload, LogOut, Activity
+  Users, Bell, FileText, Upload, LogOut, Activity, Cloud
 } from 'lucide-react'
 import useAuthStore from '../../store/authStore'
 import api from '../../utils/api'
@@ -17,6 +17,7 @@ const NAV = [
   { to: '/upload', label: 'Bulk Upload', icon: Upload },
   { to: '/reports', label: 'Reports', icon: FileText },
   { to: '/notifications', label: 'Notifications', icon: Bell, badge: true },
+  { to: '/sync', label: 'Cloud Sync', icon: Cloud },
 ]
 
 export default function Layout() {
